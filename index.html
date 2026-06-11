@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libre Energia Consultoria | Mercado Livre de Energia em SP</title>
+  <style>
+    :root {
+      --primary: #0a2540;
+      --accent: #00c2a8;
+      --accent2: #f5a623;
+      --light: #f4f8fb;
+      --text: #2d3748;
+      --muted: #718096;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(10,37,64,0.10);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,37,64,0.97);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo .bolt {
+      font-size: 1.6rem;
+      color: var(--accent2);
+    }
+
+    .nav-logo span {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-logo span em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--primary) !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      transition: background 0.2s, color 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent2) !important;
+      color: var(--white) !important;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(10,37,64,0.93) 0%, rgba(10,37,64,0.78) 60%, rgba(0,194,168,0.18) 100%),
+        url('https://images.unsplash.com/photo-1509390144018-eecea76f53ab?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 100px 5% 60px;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245,166,35,0.18);
+      border: 1px solid var(--accent2);
+      color: var(--accent2);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-content h1 span { color: var(--accent); }
+
+    .hero-content p {
+      font-size: 1.12rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 560px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent2);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.45);
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(0,194,168,0.08);
+    }
+
+    /* ── URGENCY BANNER ── */
+    #urgency {
+      background: linear-gradient(90deg, var(--accent2) 0%, #e8890a 100%);
+      padding: 18px 5%;
+      text-align: center;
+    }
+
+    #urgency p {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.97rem;
+      letter-spacing: 0.01em;
+    }
+
+    #urgency p span { font-weight: 400; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── CONTEXT ── */
+    #contexto {
+      background: var(--light);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .tl-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--accent);
+      position: relative;
+    }
+
+    .tl-card.highlight { border-top-color: var(--accent2); }
+
+    .tl-year {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .tl-card.highlight .tl-year { color: var(--accent2); }
+
+    .tl-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .tl-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ── SERVICES ── */
+    #servicos {
+      background: var(--white);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .service-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: box-shadow 0.25s, transform 0.25s;
+      border-bottom: 3px solid transparent;
+    }
+
+    .service-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+      border-bottom-color: var(--accent);
+    }
+
+    .service-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .service-step {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    /* ── DIFERENCIAIS ── */
+    #diferenciais {
+      background: var(--primary);
+    }
+
+    #diferenciais .section-label { color: var(--accent); }
+    #diferenciais .section-title { color: var(--white); }
+    #diferenciais .section-sub { color: rgba(255,255,255,0.65); }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .diff-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: background 0.2s;
+    }
+
+    .diff-card:hover { background: rgba(0,194,168,0.1); }
+
+    .diff-card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .diff-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .diff-card p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ── ABOUT ── */
+    #sobre {
+      background: var(--light);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .stats-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .stat {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── CONTATO ── */
+    #contato {
+      background: var(--white);
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .contact-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    .contact-info h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 1.4rem;
+    }
+
+    .contact-item .ci-icon {
+      font-size: 1.4rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .contact-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .contact-form {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+    }
+
+    .contact-form h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.4rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 520px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #dde3ec;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.2s;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--accent);
+      color: var(--primary);
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      background: var(--accent2);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--primary);
+      padding: 40px 5%;
+      text-align: center;
+    }
+
+    footer p {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.85rem;
+    }
+
+    footer p span { color: var(--accent); font-weight: 600; }
+
+    /* ── MOBILE NAV ── */
+    @media (max-width: 680px) {
+      nav ul { display: none; }
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #25d366;
+      color: var(--white);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      z-index: 200;
+      transition: transform 0.2s;
+    }
+
+    .wa-float:hover { transform: scale(1.1); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">
+      <span class="bolt">⚡</span>
+      <span>Libre<em>Energia</em></span>
+    </a>
+    <ul>
+      <li><a href="#contexto">O Mercado</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato" class="nav-cta">Fale Conosco</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">⚡ Consultoria em Mercado Livre de Energia · São Paulo</div>
+      <h1>Pague menos energia.<br /><span>Sem complicação.</span></h1>
+      <p>
+        A abertura do Mercado Livre chegou para empresas em Baixa Tensão.
+        Nós cuidamos de todo o processo — do estudo ao contrato assinado — para que você
+        só veja a economia na fatura.
+      </p>
+      <div class="hero-actions">
+        <a href="#contato" class="btn-primary">Quero uma análise gratuita</a>
+        <a href="#servicos" class="btn-outline">Como funciona</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- URGENCY -->
+  <div id="urgency">
+    <p>
+      ⏱ Prazo legal para migração de indústrias e comércios BT: <strong>dezembro de 2027.</strong>
+      <span> &nbsp;|&nbsp; Quanto antes você migrar, mais cedo começa a economizar.</span>
+    </p>
+  </div>
+
+  <!-- CONTEXTO -->
+  <section id="contexto">
+    <div class="section-label">O cenário</div>
+    <h2 class="section-title">A abertura do Mercado Livre<br />é uma oportunidade — e um prazo</h2>
+    <p class="section-sub">
+      A legislação brasileira determina a migração progressiva de todos os consumidores para o
+      Ambiente de Contratação Livre (ACL). Para empresas em Baixa Tensão, o calendário está definido.
+    </p>
+
+    <div class="timeline">
+      <div class="tl-card">
+        <div class="tl-year">2024</div>
+        <h3>Abertura para médios e grandes</h3>
+        <p>Consumidores acima de 500 kW já podiam migrar. O mercado livre consolida sua infraestrutura.</p>
+      </div>
+      <div class="tl-card highlight">
+        <div class="tl-year">2027</div>
+        <h3>Indústrias e comércios em BT</h3>
+        <p>Prazo final para migração obrigatória de empresas e estabelecimentos comerciais em Baixa Tensão.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-year">2028</div>
+        <h3>Consumidores residenciais</h3>
+        <p>Abertura total do mercado, incluindo residências e pequenos consumidores.</p>
+      </div>
+      <div class="tl-card" style="border-top-color: var(--accent2); background: linear-gradient(135deg,#fff9f0,#fff);">
+        <div class="tl-year" style="color: var(--accent2);">Agora</div>
+        <h3>O momento ideal para agir</h3>
+        <p>Migrar antes do prazo significa mais tempo de economia acumulada e mais poder de negociação com fornecedores.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="section-label">O que fazemos</div>
+    <h2 class="section-title">Consultoria de ponta a ponta</h2>
+    <p class="section-sub">
+      Cuidamos de cada etapa da sua migração para o Mercado Livre, da análise inicial
+      ao acompanhamento mensal da economia gerada.
+    </p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-step">Etapa 1</div>
+        <span class="service-icon">🔍</span>
+        <h3>Estudo de Viabilidade</h3>
+        <p>
+          Analisamos o histórico de consumo, perfil de carga e tarifas atuais para calcular
+          com precisão se — e quanto — a migração gera economia real para o seu negócio.
+          Decisão baseada em dados, não em promessas.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-step">Etapa 2</div>
+        <span class="service-icon">📋</span>
+        <h3>Gestão de Processos</h3>
+        <p>
+          Realizamos toda a burocracia da migração: formalização da denúncia do contrato com
+          a distribuidora, cadastro na CCEE e cumprimento de todos os prazos regulatórios —
+          sem você precisar se preocupar com nada.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-step">Etapa 3</div>
+        <span class="service-icon">🤝</span>
+        <h3>Seleção de Fornecedores</h3>
+        <p>
+          Mapeamos e avaliamos as melhores comercializadoras varejistas do mercado paulista.
+          Negociamos em seu nome as condições de preço, flexibilidade e garantias — e só
+          recomendamos o que é melhor para o seu perfil.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-step">Etapa 4</div>
+        <span class="service-icon">📊</span>
+        <h3>Gestão Mensal Contínua</h3>
+        <p>
+          Monitoramos mensalmente o seu consumo e a fatura de energia. Garantimos que a
+          economia projetada seja efetivamente atingida e agimos rapidamente caso qualquer
+          desvio seja identificado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section id="diferenciais">
+    <div class="section-label">Por que a Libre Energia</div>
+    <h2 class="section-title" style="color: var(--white);">Experiência de quem já viveu<br />o mercado por dentro</h2>
+    <p class="section-sub">
+      Nossa consultoria nasceu da prática real: anos de experiência em processos de migração
+      para o Mercado Livre em grandes empresas do setor elétrico público, agora a serviço
+      do seu negócio em São Paulo.
+    </p>
+
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="icon">🏭</div>
+        <h3>Experiência comprovada</h3>
+        <p>Vivência direta em processos de migração para o ACL em empresa pública do setor elétrico — conhecemos os bastidores do mercado.</p>
+      </div>
+
+      <div class="diff-card">
+        <div class="icon">📍</div>
+        <h3>Especialistas em SP</h3>
+        <p>Foco exclusivo no estado de São Paulo: conhecemos o mercado local, as distribuidoras (ENEL, CPFL, EDP, Elektro) e os agentes regionais.</p>
+      </div>
+
+      <div class="diff-card">
+        <div class="icon">🔒</div>
+        <h3>Independência total</h3>
+        <p>Não somos vinculados a nenhuma comercializadora. Nossa recomendação é sempre o melhor contrato para o cliente, ponto final.</p>
+      </div>
+
+      <div class="diff-card">
+        <div class="icon">📈</div>
+        <h3>Resultado mensurável</h3>
+        <p>Definimos metas de economia antes da migração e acompanhamos mês a mês se elas estão sendo atingidas. Transparência total.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">Sobre nós</div>
+        <h2 class="section-title">Consultoria especializada no<br />setor elétrico paulista</h2>
+        <p>
+          A <strong>Libre Energia Consultoria</strong> foi criada para democratizar o acesso ao
+          Mercado Livre de Energia para empresas de Baixa Tensão no estado de São Paulo.
+        </p>
+        <p>
+          Com histórico no setor elétrico público e vivência prática em projetos de migração
+          para o ACL, trazemos conhecimento técnico e regulatório que elimina riscos e
+          maximiza a economia para nossos clientes.
+        </p>
+        <p>
+          Atuamos com agilidade e ética, sem conflito de interesse com nenhuma comercializadora
+          — nossa remuneração está alinhada ao sucesso da migração do cliente.
+        </p>
+        <a href="#contato" class="btn-primary" style="margin-top: 1rem; display: inline-block;">
+          Solicitar análise gratuita
+        </a>
+      </div>
+
+      <div class="stats-box">
+        <div class="stat">
+          <div class="stat-num">-30%</div>
+          <div class="stat-label">economia média<br />na conta de energia</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2027</div>
+          <div class="stat-label">prazo para<br />migração BT</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">SP</div>
+          <div class="stat-label">foco exclusivo<br />no estado de SP</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">0</div>
+          <div class="stat-label">custo para análise<br />de viabilidade</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="section-label">Fale com a gente</div>
+    <h2 class="section-title">Comece com uma análise gratuita</h2>
+    <p class="section-sub">
+      Preencha o formulário e entraremos em contato em até 24 horas com um diagnóstico
+      preliminar do potencial de economia da sua empresa.
+    </p>
+
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Nossos canais</h3>
+
+        <div class="contact-item">
+          <span class="ci-icon">📱</span>
+          <div>
+            <strong>WhatsApp</strong>
+            <p>(11) 9 XXXX-XXXX</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="ci-icon">✉️</span>
+          <div>
+            <strong>E-mail</strong>
+            <p>contato@libreenergia.com.br</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="ci-icon">📍</span>
+          <div>
+            <strong>Área de atuação</strong>
+            <p>Estado de São Paulo</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="ci-icon">🕐</span>
+          <div>
+            <strong>Horário de atendimento</strong>
+            <p>Segunda a sexta, das 8h às 18h</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Quero uma análise gratuita</h3>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Nome completo *</label>
+              <input type="text" id="nome" placeholder="Seu nome" required />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa *</label>
+              <input type="text" id="empresa" placeholder="Nome da empresa" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="telefone">Telefone / WhatsApp *</label>
+              <input type="tel" id="telefone" placeholder="(11) 9 XXXX-XXXX" required />
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" placeholder="seu@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="consumo">Consumo médio mensal (estimado)</label>
+            <select id="consumo">
+              <option value="">Selecione uma faixa</option>
+              <option>Até R$ 5.000/mês</option>
+              <option>R$ 5.000 a R$ 15.000/mês</option>
+              <option>R$ 15.000 a R$ 50.000/mês</option>
+              <option>Acima de R$ 50.000/mês</option>
+              <option>Não sei informar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensagem">Mensagem (opcional)</label>
+            <textarea id="mensagem" placeholder="Descreva brevemente seu negócio ou dúvida..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Solicitar análise gratuita →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      © 2026 <span>Libre Energia Consultoria</span> · Todos os direitos reservados ·
+      CNPJ XX.XXX.XXX/0001-XX · São Paulo, SP
+    </p>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/5511900000000" target="_blank" class="wa-float" title="Fale pelo WhatsApp">
+    💬
+  </a>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = '✅ Mensagem enviada! Entraremos em contato em breve.';
+      btn.style.background = '#16a34a';
+      btn.style.color = '#fff';
+      btn.disabled = true;
+    }
+
+    // Smooth scroll offset for fixed nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+
+    // Nav shadow on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.boxShadow = window.scrollY > 10
+        ? '0 4px 28px rgba(0,0,0,0.28)'
+        : '0 2px 16px rgba(0,0,0,0.18)';
+    });
+  </script>
+</body>
+</html>
